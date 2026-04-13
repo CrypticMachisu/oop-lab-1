@@ -6,10 +6,6 @@ public class Sedan extends Vehicle implements Automobile {
     private boolean hazardLightsOn;
     private int passengerCount;
 
-    public static final int MAX_PASSENGERS = 5;
-    public static final int MAX_GEAR = 6;
-    public static final double MAX_SPEED = 200.0;
-
     public Sedan(String make, String model, int year, String color) {
         super(make, model, year, color);
 
@@ -23,6 +19,10 @@ public class Sedan extends Vehicle implements Automobile {
 
     @Override
     public void accelerate(double amount) {
+        if (!engineRunning) {
+            System.out.println("Cannot accelerate — engine is off.");
+            return;
+        }
         currentSpeed += amount;
         if (currentSpeed > MAX_SPEED) {
             currentSpeed = MAX_SPEED;
@@ -36,7 +36,7 @@ public class Sedan extends Vehicle implements Automobile {
 
     @Override
     public void gas(double litres) {
-        fuelLevel = Math.min(100, fuelLevel + litres);
+        fuelLevel = Math.min(FUEL_TANK_LIMIT, fuelLevel + litres);
     }
 
     @Override
@@ -48,6 +48,7 @@ public class Sedan extends Vehicle implements Automobile {
     @Override
     public void turnOffEngine() {
         engineRunning = false;
+        currentSpeed = 0;
         System.out.println("Engine turned off");
     }
 
