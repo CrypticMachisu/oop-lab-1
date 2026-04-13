@@ -1,4 +1,7 @@
 public interface Automobile {
+    void accelerate(double amount); // ADD
+
+    void stop();
 
     // ─── Constants ───────────────────────────────────────────────────────────────
     int MAX_GEAR = 6; // Maximum number of gears
