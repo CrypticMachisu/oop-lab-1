@@ -5,7 +5,6 @@ public class SportsCar extends Vehicle implements Automobile {
     private boolean headlightsOn;
     private boolean hazardLightsOn;
     private int passengerCount = 0;
-    private String registrationNumber = "";
 
     public SportsCar(String make, String model, int year, String color) {
         super(make, model, year, color);
